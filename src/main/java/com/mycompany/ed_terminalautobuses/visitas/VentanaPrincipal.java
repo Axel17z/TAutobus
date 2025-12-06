@@ -25,7 +25,6 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     public VentanaPrincipal() {
         initComponents();
         
-        // Cambiar textos de etiquetas y botones
         lblTerminalActualTexto.setText("TX");
         lblTerminalActual.setText("Terminal Actual");
         lblSiguienteTerminal.setText("Siguiente Terminal");
@@ -46,16 +45,13 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             btnAsiento17, btnAsiento18, btnAsiento19, btnAsiento20
         };
         
-        // Configurar eventos para cada botón
         for (int i = 0; i < botonesAsientos.length; i++) {
             final int numeroAsiento = i + 1;
             botonesAsientos[i].addActionListener(e -> manejarClicAsiento(numeroAsiento));
         }
         
-        // Configurar botón avanzar
         btnAvanzar.addActionListener(e -> avanzarTerminal());
         
-        // Configurar botón reporte
         btnReporte.addActionListener(e -> mostrarReporte());
         
         actualizarEstadosAsientos();
@@ -70,7 +66,6 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             return;
         }
         
-        // Verificar si el asiento está ocupado
         var asientos = terminal.getAsientosDisponibles();
         boolean disponible = asientos.stream()
             .anyMatch(a -> a.getNumero() == numeroAsiento);
@@ -83,7 +78,6 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             return;
         }
         
-        // Abrir diálogo de venta
         DialogVenta dialog = new DialogVenta(this, true, numeroAsiento);
         dialog.setLocationRelativeTo(this);
         dialog.setVisible(true);
@@ -171,7 +165,6 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         }
     }
     
-    // Método público para que DialogVenta pueda vender boletos
     public boolean venderBoleto(String nombre, String origen, String destino, double precio, int asiento) {
         Pasajero pasajero = new Pasajero(nombre, origen, destino, precio, asiento);
         boolean vendido = terminal.venderBoleto(pasajero, asiento);
@@ -456,7 +449,6 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         });
     }
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAsiento1;
     private javax.swing.JButton btnAsiento10;
     private javax.swing.JButton btnAsiento11;
@@ -486,5 +478,4 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JPanel panelAsientos;
     private javax.swing.JScrollPane scrollConsola;
     private javax.swing.JTextArea txtConsola;
-    // End of variables declaration//GEN-END:variables
 }
